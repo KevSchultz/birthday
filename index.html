@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>July 3, 2002: A Time Capsule</title>
+<style>
+  :root {
+    --ink: #f5efe0;
+    --ink-dim: #b8ad92;
+    --gold: #e8b34b;
+    --rose: #e86a5e;
+    --sky: #7ec8e3;
+    --bg: #0b0e1a;
+    --bg-card: #141829;
+    --border: #2a3050;
+    --paper: #f3ecd8;
+    --paper-ink: #2b2418;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  main { position: relative; z-index: 1; }
+  section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 72px 24px;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .kicker {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--rose);
+    margin-bottom: 12px;
+  }
+  .section-intro {
+    color: var(--ink-dim);
+    max-width: 640px;
+    margin-bottom: 36px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 48px 24px;
+  }
+  .hero .weekday {
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    color: var(--sky);
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 9vw, 6.5rem);
+    line-height: 1.05;
+    font-weight: 400;
+  }
+  .hero h1 .year {
+    display: block;
+    color: var(--gold);
+    font-size: clamp(3.4rem, 11vw, 8rem);
+    letter-spacing: 0.05em;
+  }
+  .hero .tagline {
+    margin-top: 24px;
+    color: var(--ink-dim);
+    font-style: italic;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    max-width: 520px;
+  }
+  .badges {
+    display: flex;
+    gap: 16px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .badge {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+  }
+  .badge b { color: var(--ink); font-weight: normal; }
+  .scroll-hint {
+    margin-top: 64px;
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ---------- Solar system ---------- */
+  .orrery-wrap {
+    background: radial-gradient(ellipse at center, #10142a 0%, #070912 75%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+  }
+  #orrery { display: block; width: 100%; height: auto; }
+  .orrery-note {
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+    margin-top: 16px;
+    font-style: italic;
+  }
+  .pluto-note {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-left: 3px solid var(--sky);
+    background: var(--bg-card);
+    border-radius: 0 8px 8px 0;
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+  }
+  .pluto-note b { color: var(--sky); }
+
+  /* ---------- Newspaper ---------- */
+  .newspaper {
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-radius: 4px;
+    padding: 36px 40px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    transform: rotate(-0.6deg);
+  }
+  .newspaper .masthead {
+    text-align: center;
+    border-bottom: 3px double var(--paper-ink);
+    padding-bottom: 12px;
+    margin-bottom: 6px;
+  }
+  .newspaper .masthead h3 {
+    font-size: clamp(1.6rem, 5vw, 2.6rem);
+    letter-spacing: 0.06em;
+    font-variant: small-caps;
+  }
+  .newspaper .dateline {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Courier New', monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--paper-ink);
+    padding: 4px 0;
+    margin-bottom: 24px;
+  }
+  .newspaper .headline {
+    font-size: clamp(1.4rem, 4vw, 2.1rem);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  .newspaper .subhead {
+    font-style: italic;
+    font-size: 1.05rem;
+    margin-bottom: 16px;
+    color: #5a4d38;
+  }
+  .newspaper .body-copy {
+    column-count: 2;
+    column-gap: 28px;
+    font-size: 0.95rem;
+    text-align: justify;
+  }
+  .newspaper .body-copy p { margin-bottom: 12px; }
+  .newspaper .body-copy p:first-child::first-letter {
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.85;
+    padding-right: 8px;
+    color: var(--rose);
+  }
+  .news-briefs {
+    margin-top: 28px;
+    border-top: 1px solid var(--paper-ink);
+    padding-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .news-briefs h4 {
+    font-size: 0.95rem;
+    font-variant: small-caps;
+    margin-bottom: 4px;
+  }
+  .news-briefs p { font-size: 0.85rem; }
+  @media (max-width: 640px) {
+    .newspaper { padding: 24px 20px; }
+    .newspaper .body-copy { column-count: 1; }
+  }
+
+  /* ---------- Magazine ---------- */
+  .mag-row {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .time-cover {
+    flex: 0 0 280px;
+    aspect-ratio: 3 / 4;
+    background:
+      linear-gradient(160deg, #3b2f1e 0%, #6b5636 45%, #2c2417 100%);
+    border: 14px solid #e02b20;
+    border-radius: 2px;
+    position: relative;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+    transform: rotate(1.2deg);
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px;
+    color: #f5efe0;
+  }
+  .time-cover .time-logo {
+    font-family: 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 3.4rem;
+    letter-spacing: 0.04em;
+    color: #e02b20;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    text-align: center;
+    line-height: 1;
+  }
+  .time-cover .cover-special {
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 6px;
+    color: #f0d9a8;
+  }
+  .time-cover .cover-title {
+    margin-top: auto;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    font-variant: small-caps;
+  }
+  .time-cover .cover-sub {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: #d8c9a3;
+    margin-top: 6px;
+    margin-bottom: 10px;
+  }
+  .mag-text { flex: 1 1 320px; }
+  .mag-text p { margin-bottom: 14px; color: var(--ink-dim); }
+  .mag-text p b { color: var(--ink); font-weight: normal; }
+  .mag-text a { color: var(--sky); }
+
+  /* ---------- Movies ---------- */
+  .tickets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .ticket {
+    background: var(--paper);
+    color: var(--paper-ink);
+    border-radius: 8px;
+    padding: 18px 22px;
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+  .ticket::before, .ticket::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--bg);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .ticket::before { left: -10px; }
+  .ticket::after { right: -10px; }
+  .ticket .admit {
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #8a7a5c;
+    border-bottom: 1px dashed #8a7a5c;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .ticket .poster {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid rgba(43, 36, 24, 0.25);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    margin-bottom: 12px;
+  }
+  .ticket h3 { font-size: 1.25rem; line-height: 1.2; }
+  .ticket .meta {
+    font-size: 0.85rem;
+    color: #6b5c40;
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .ticket.premiere {
+    background: linear-gradient(135deg, #f8e9b8, #eed17e);
+  }
+  .ticket.premiere .stamp {
+    position: absolute;
+    top: 58px;
+    right: 20px;
+    border: 2px solid #b3231a;
+    color: #b3231a;
+    background: rgba(248, 233, 184, 0.9);
+    font-family: 'Courier New', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    padding: 3px 8px;
+    transform: rotate(8deg);
+    border-radius: 3px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  }
+
+  /* ---------- Music ---------- */
+  .chart {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .chart-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chart-row:last-child { border-bottom: none; }
+  .chart-row .pos {
+    font-family: 'Courier New', monospace;
+    font-size: 1.6rem;
+    color: var(--gold);
+    min-width: 48px;
+    text-align: center;
+  }
+  .chart-row .song b {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: normal;
+    color: var(--ink);
+  }
+  .chart-row .song span { color: var(--ink-dim); font-size: 0.9rem; }
+  .chart-row.number-one {
+    background: linear-gradient(90deg, rgba(232, 179, 75, 0.12), transparent);
+  }
+  .chart-row.number-one .pos { font-size: 2.2rem; }
+  .chart-row[data-video] { cursor: pointer; }
+  .chart-row[data-video]:hover {
+    background: rgba(126, 200, 227, 0.08);
+  }
+  .chart-row .play {
+    margin-left: auto;
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .chart-row:hover .play,
+  .chart-row.playing .play {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+  .chart-row.playing {
+    background: rgba(232, 179, 75, 0.1);
+  }
+  #player-wrap {
+    display: none;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+  }
+  #player-wrap.active { display: block; }
+  #player-inner { aspect-ratio: 16 / 9; }
+  #player-inner iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .chart-note {
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+    font-style: italic;
+    margin-top: 14px;
+  }
+
+  /* ---------- Life in 2002 ---------- */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+  .fact {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .fact .value {
+    font-size: 1.7rem;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+  .fact .label {
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+    margin-top: 4px;
+  }
+  .not-yet {
+    margin-top: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+  .not-yet h3 { color: var(--rose); margin-bottom: 10px; font-size: 1.15rem; }
+  .not-yet ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px 24px;
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+  }
+  .not-yet li::before { content: '✕ '; color: var(--rose); }
+
+  /* ---------- Wayback Machine browser ---------- */
+  .wayback {
+    margin-top: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+  }
+  .wayback h3 { color: var(--sky); margin-bottom: 10px; font-size: 1.15rem; }
+  .wayback-intro {
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+    margin-bottom: 18px;
+  }
+  .wayback-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .wayback-tab {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    color: var(--ink-dim);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+  .wayback-tab:hover {
+    color: var(--ink);
+    border-color: var(--sky);
+  }
+  .wayback-tab.active {
+    color: var(--bg);
+    background: var(--sky);
+    border-color: var(--sky);
+  }
+  .wayback-frame {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    aspect-ratio: 4 / 3;
+  }
+  .wayback-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--ink-dim);
+    font-style: italic;
+  }
+  #wayback-iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  @media (max-width: 640px) {
+    .wayback { padding: 18px 16px; }
+    .wayback-frame { aspect-ratio: 3 / 4; }
+  }
+
+  /* ---------- Photo collage ---------- */
+  .collage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 28px 20px;
+    padding: 24px 0 12px;
+  }
+  .polaroid {
+    background: var(--paper);
+    padding: 10px 10px 34px;
+    border-radius: 2px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    position: relative;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    flex: 0 0 auto;
+  }
+  .polaroid img {
+    display: block;
+    width: 190px;
+    height: 230px;
+    object-fit: cover;
+    background: #ccc;
+  }
+  .polaroid.small img { width: 145px; height: 175px; }
+  .polaroid.big img { width: 235px; height: 285px; }
+  .polaroid::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 74px;
+    height: 24px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(232, 213, 160, 0.5);
+    border-left: 1px dashed rgba(43, 36, 24, 0.2);
+    border-right: 1px dashed rgba(43, 36, 24, 0.2);
+  }
+  .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+  .polaroid:nth-child(even) { transform: rotate(2.5deg); }
+  .polaroid:nth-child(3n) { transform: rotate(-1.2deg); }
+  .polaroid:nth-child(4n) { transform: rotate(3.5deg); }
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.06);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7);
+    z-index: 2;
+  }
+  .collage-caption {
+    text-align: center;
+    font-style: italic;
+    color: var(--ink-dim);
+    margin-top: 28px;
+  }
+  @media (max-width: 640px) {
+    .collage { gap: 22px 12px; }
+    .polaroid img { width: 135px; height: 165px; }
+    .polaroid.big img { width: 165px; height: 200px; }
+    .polaroid.small img { width: 110px; height: 135px; }
+  }
+
+  /* ---------- Finale ---------- */
+  footer {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 96px 24px 120px;
+    color: var(--ink-dim);
+  }
+  #fireworks {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .finale-content { position: relative; z-index: 1; }
+  .finale-title {
+    font-size: clamp(2.4rem, 8vw, 4.5rem);
+    color: var(--gold);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 10px 0 4px;
+    text-shadow: 0 0 40px rgba(232, 179, 75, 0.35);
+  }
+  .finale-sub {
+    color: var(--ink);
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    max-width: 560px;
+    margin: 10px auto 0;
+  }
+  /* ---------- Birthday candles ---------- */
+  .candles {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 24px;
+    margin: 72px auto 48px;
+  }
+  .number-candle {
+    position: relative;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 78px;
+    line-height: 1;
+    background: repeating-linear-gradient(
+      -45deg, #e86a5e 0 7px, #f5efe0 7px 14px);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+  }
+  .flame {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 16px;
+    height: 26px;
+    margin-left: -8px;
+    background: radial-gradient(circle at 50% 78%,
+      #fff9e8 0%, #ffd873 45%, #ff9b2f 75%,
+      rgba(255, 120, 30, 0) 100%);
+    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+    transform-origin: 50% 95%;
+    animation: flicker 0.32s ease-in-out infinite alternate;
+    box-shadow: 0 0 20px 7px rgba(255, 180, 70, 0.4);
+  }
+  .number-candle:nth-child(2) .flame {
+    animation-duration: 0.41s;
+    animation-delay: 0.15s;
+    /* The tip of the '4' glyph sits right of its box center. */
+    margin-left: -2px;
+  }
+  .flame::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    width: 2px;
+    height: 13px;
+    margin-left: -1px;
+    background: linear-gradient(180deg, #ffd873, #d8c9a3);
+  }
+  @keyframes flicker {
+    0% { transform: scaleY(1) rotate(-4deg); }
+    40% { transform: scale(1.08, 0.92) rotate(3deg); }
+    100% { transform: scale(0.94, 1.06) rotate(4deg); }
+  }
+
+  /* ---------- Bouncing head ball ---------- */
+  #head-ball {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.55),
+      inset 0 -8px 18px rgba(0, 0, 0, 0.35);
+    border: 3px solid rgba(232, 179, 75, 0.7);
+    will-change: transform;
+  }
+  @media (max-width: 640px) {
+    #head-ball { width: 88px; height: 88px; }
+  }
+</style>
+</head>
+<body>
+<canvas id='stars'></canvas>
+<main>
+
+  <div class='hero'>
+    <div class='weekday'>Wednesday</div>
+    <h1>July 3<span class='year'>2002</span></h1>
+    <p class='tagline'>
+      The world was busy that day. It had no idea the best part
+      was just arriving.
+    </p>
+    <div class='badges'>
+      <span class='badge'>♋ <b>Cancer</b></span>
+      <span class='badge'>🐎 Year of the <b>Horse</b></span>
+      <span class='badge'>Generation <b>Z</b></span>
+    </div>
+    <div class='scroll-hint'>▼ scroll back in time</div>
+  </div>
+
+  <section>
+    <div class='kicker'>The Guest of Honor</div>
+    <h2>Smarana, In the Years Since</h2>
+    <p class='section-intro'>
+      Everything below is about the day it all started. But first,
+      a look at what July 3, 2002 set in motion.
+    </p>
+    <div class='collage'>
+      <div class='polaroid big'>
+        <img src='images/smarana/IMG_2197.PNG'
+          alt='Sparklers on the beach at dusk'>
+      </div>
+      <div class='polaroid'>
+        <img src='images/smarana/IMG_3612.jpg'
+          alt='Golden-hour selfie at the beach'>
+      </div>
+      <div class='polaroid'>
+        <img src='images/smarana/IMG_4134.jpg'
+          alt='Biking through a green meadow'>
+      </div>
+      <div class='polaroid big'>
+        <img src='images/smarana/IMG_3329.jpg'
+          alt='Thumbs up on a mountain summit'>
+      </div>
+      <div class='polaroid small'>
+        <img src='images/smarana/lp_image.jpg'
+          alt='Smiling in the rain in a blue jacket'>
+      </div>
+      <div class='polaroid'>
+        <img src='images/smarana/IMG_4126.jpg'
+          alt='Snowboarding in a purple helmet'>
+      </div>
+      <div class='polaroid'>
+        <img src='images/smarana/IMG_4047.jpg'
+          alt='Double thumbs up on a coastal bike ride'>
+      </div>
+      <div class='polaroid big'>
+        <img src='images/smarana/IMG_4945.jpg'
+          alt='At the airshow in front of a plane'>
+      </div>
+      <div class='polaroid small'>
+        <img src='images/smarana/IMG_3488.jpg'
+          alt='Sticking a tongue out under red light'>
+      </div>
+    </div>
+    <p class='collage-caption'>
+      Mountains climbed, coasts pedaled, slopes survived. Not bad for
+      someone who started out as front-page news.
+    </p>
+  </section>
+
+  <section>
+    <div class='kicker'>The Sky Above</div>
+    <h2>Where the Planets Were</h2>
+    <p class='section-intro'>
+      Computed from real orbital mechanics: this is where each planet
+      actually sat in its orbit around the Sun on July 3, 2002.
+      Orbit sizes are compressed so the whole family fits in one frame.
+    </p>
+    <div class='orrery-wrap'>
+      <canvas id='orrery' width='900' height='900'></canvas>
+    </div>
+    <p class='orrery-note'>
+      Positions derived from JPL Keplerian orbital elements for
+      12:00 UT, July 3, 2002.
+    </p>
+    <div class='pluto-note'>
+      <b>Yes, Pluto is on this map.</b> In July 2002, Pluto was still a
+      full-fledged planet. It wouldn't be demoted for another four years
+      (August 2006). On the day you were born, the solar system officially
+      had nine planets.
+    </div>
+  </section>
+
+  <section>
+    <div class='kicker'>Front Page News</div>
+    <h2>The Morning Paper</h2>
+    <p class='section-intro'>
+      What the world was talking about while you were making your debut.
+    </p>
+    <div class='newspaper'>
+      <div class='masthead'><h3>The Daily Chronicle</h3></div>
+      <div class='dateline'>
+        <span>Wednesday, July 3, 2002</span>
+        <span>50 cents</span>
+      </div>
+      <h4 class='headline'>
+        Around the World, Alone: Fossett Conquers the Sky at Last
+      </h4>
+      <p class='subhead'>
+        On his sixth attempt, American adventurer becomes first to
+        circle the globe solo by balloon
+      </p>
+      <div class='body-copy'>
+        <p>
+          Adventurer Steve Fossett drifted into history this week aboard
+          the Spirit of Freedom, becoming the first person ever to fly
+          around the world alone in a balloon. After crossing his
+          finish-line longitude over Australia, the 58-year-old spent one
+          last harrowing night aloft, extinguishing a small fire in
+          freezing darkness, before touching down on a remote Outback
+          cattle station. It was still July 3rd back home in America
+          when he landed.
+        </p>
+        <p>
+          The journey took five failed attempts over four years,
+          including a 29,000-foot plunge into the Coral Sea. This time,
+          Fossett stayed aloft nearly 15 days and covered more than
+          20,000 miles. &ldquo;This was the most important objective in
+          ballooning that had not been accomplished,&rdquo; he said,
+          climbing from his capsule, bloodied but jubilant.
+        </p>
+      </div>
+      <div class='news-briefs'>
+        <div>
+          <h4>Brazil Champions of the World</h4>
+          <p>
+            Three days earlier, Ronaldo's two goals sank Germany 2–0 in
+            Yokohama, giving Brazil a record fifth World Cup title.
+          </p>
+        </div>
+        <div>
+          <h4>Sister Act at Wimbledon</h4>
+          <p>
+            Serena and Venus Williams are on course to meet in Saturday's
+            final. Serena would win it and take the No. 1 ranking.
+          </p>
+        </div>
+        <div>
+          <h4>American Idol Fever</h4>
+          <p>
+            A brand-new summer TV show called &ldquo;American Idol&rdquo;
+            is three weeks into its first season. A Texas waitress named
+            Kelly Clarkson will win it by September.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class='kicker'>On the Newsstand</div>
+    <h2>The Magazine Rack</h2>
+    <div class='mag-row'>
+      <div class='time-cover'>
+        <div class='time-logo'>TIME</div>
+        <div class='cover-special'>Special Issue · July 8, 2002</div>
+        <div class='cover-title'>Lewis &amp; Clark</div>
+        <div class='cover-sub'>
+          The Making of America: retracing the journey that
+          opened a continent
+        </div>
+      </div>
+      <div class='mag-text'>
+        <p>
+          The issue of <b>TIME</b> sitting on newsstands that Wednesday
+          was the July 8, 2002 special: a Fourth-of-July deep dive into
+          <b>Lewis &amp; Clark</b> and &ldquo;The Making of
+          America,&rdquo; marking 200 years since their expedition.
+        </p>
+        <p>
+          Elsewhere on the rack, the business pages were consumed by the
+          <b>WorldCom accounting scandal</b>. TIME's international
+          edition that same week ran the cover &ldquo;America Inc. in
+          Crisis.&rdquo;
+        </p>
+        <p>
+          You can see the real cover in TIME's archive:
+          <a href='https://content.time.com/time/covers/0,16641,20020708,00.html'
+             target='_blank' rel='noopener'>the July 8, 2002 issue</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class='kicker'>Now Showing</div>
+    <h2>At the Movies</h2>
+    <p class='section-intro'>
+      July 3, 2002 was a big release day at the box office: three movies
+      premiered that very Wednesday. Average ticket price: $5.81.
+    </p>
+    <div class='tickets'>
+      <div class='ticket premiere'>
+        <span class='stamp'>Opened Today</span>
+        <div class='admit'><span>Admit One</span><span>$5.81</span></div>
+        <img class='poster' src='images/posters/mib2.jpg'
+          alt='Men in Black II movie poster'>
+        <h3>Men in Black II</h3>
+        <p class='meta'>
+          #1 at the box office on its very first day, with $18.6 million
+          before midnight.
+        </p>
+      </div>
+      <div class='ticket premiere'>
+        <span class='stamp'>Opened Today</span>
+        <div class='admit'><span>Admit One</span><span>$5.81</span></div>
+        <img class='poster' src='images/posters/like-mike.jpg'
+          alt='Like Mike movie poster'>
+        <h3>Like Mike</h3>
+        <p class='meta'>
+          Lil' Bow Wow finds magic sneakers and makes the NBA.
+        </p>
+      </div>
+      <div class='ticket premiere'>
+        <span class='stamp'>Opened Today</span>
+        <div class='admit'><span>Admit One</span><span>$5.81</span></div>
+        <img class='poster' src='images/posters/powerpuff.jpg'
+          alt='The Powerpuff Girls Movie poster'>
+        <h3>The Powerpuff Girls Movie</h3>
+        <p class='meta'>
+          Sugar, spice, and everything nice hit the big screen.
+        </p>
+      </div>
+      <div class='ticket'>
+        <div class='admit'><span>Still Playing</span><span>$5.81</span></div>
+        <img class='poster' src='images/posters/minority-report.jpg'
+          alt='Minority Report movie poster'>
+        <h3>Minority Report</h3>
+        <p class='meta'>Spielberg &amp; Cruise, two weeks into its run.</p>
+      </div>
+      <div class='ticket'>
+        <div class='admit'><span>Still Playing</span><span>$5.81</span></div>
+        <img class='poster' src='images/posters/lilo-stitch.jpg'
+          alt='Lilo and Stitch movie poster'>
+        <h3>Lilo &amp; Stitch</h3>
+        <p class='meta'>Ohana means family. Family means nobody gets left behind.</p>
+      </div>
+      <div class='ticket'>
+        <div class='admit'><span>Still Playing</span><span>$5.81</span></div>
+        <img class='poster' src='images/posters/bourne.jpg'
+          alt='The Bourne Identity movie poster'>
+        <h3>The Bourne Identity</h3>
+        <p class='meta'>Matt Damon can't remember who he is, either.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class='kicker'>On the Radio</div>
+    <h2>The Soundtrack of the Day</h2>
+    <p class='section-intro'>
+      The songs playing in every car, mall, and hospital waiting room
+      that week.
+    </p>
+    <div id='player-wrap'>
+      <div id='player-inner'></div>
+    </div>
+    <div class='chart'>
+      <div class='chart-row number-one' data-video='GeZZr_p6vB8'>
+        <div class='pos'>#1</div>
+        <div class='song'>
+          <b>Hot in Herre</b>
+          <span>Nelly. Billboard Hot 100 #1, all summer long</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+      <div class='chart-row' data-video='YVkUvmDQ3HY'>
+        <div class='pos'>♪</div>
+        <div class='song'>
+          <b>Without Me</b>
+          <span>Eminem. The Eminem Show ruled the album chart</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+      <div class='chart-row' data-video='zGUttrXgzLI'>
+        <div class='pos'>♪</div>
+        <div class='song'>
+          <b>I Need a Girl (Part Two)</b>
+          <span>P. Diddy &amp; Ginuwine. Inescapable that summer</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+      <div class='chart-row' data-video='gUPrnu3BEU8'>
+        <div class='pos'>♪</div>
+        <div class='song'>
+          <b>Foolish</b>
+          <span>Ashanti. Her debut spent 10 weeks at #1 that spring</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+      <div class='chart-row' data-video='Vuw8SRDNEDI'>
+        <div class='pos'>♪</div>
+        <div class='song'>
+          <b>Hero</b>
+          <span>Chad Kroeger. From Spider-Man, the year's biggest film</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+      <div class='chart-row' data-video='Cwkej79U3ek'>
+        <div class='pos'>♪</div>
+        <div class='song'>
+          <b>A Thousand Miles</b>
+          <span>Vanessa Carlton. That piano riff, everywhere</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+      <div class='chart-row' data-video='5NPBIwQyPWE'>
+        <div class='pos'>♪</div>
+        <div class='song'>
+          <b>Complicated</b>
+          <span>Avril Lavigne. A brand-new 17-year-old, climbing fast</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+      <div class='chart-row' data-video='8WYHDfJDPDc'>
+        <div class='pos'>♪</div>
+        <div class='song'>
+          <b>Dilemma</b>
+          <span>Nelly ft. Kelly Rowland. Brand new, about to take over
+          the rest of the summer</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+      <div class='chart-row' data-video='gLCduDJVksc'>
+        <div class='pos'>♪</div>
+        <div class='song'>
+          <b>Days Go By</b>
+          <span>Dirty Vegas. The song from that Mitsubishi commercial</span>
+        </div>
+        <div class='play'>▶</div>
+      </div>
+    </div>
+    <p class='chart-note'>
+      Click any song to hear it. Yes, they all still go hard.
+    </p>
+  </section>
+
+  <section>
+    <div class='kicker'>The Cost of Living</div>
+    <h2>Life in 2002</h2>
+    <div class='facts'>
+      <div class='fact'>
+        <div class='value'>$1.40</div>
+        <div class='label'>Gallon of gas (U.S. average)</div>
+      </div>
+      <div class='fact'>
+        <div class='value'>37¢</div>
+        <div class='label'>Postage stamp. It went up from 34¢ just
+        three days before you were born</div>
+      </div>
+      <div class='fact'>
+        <div class='value'>$5.81</div>
+        <div class='label'>Average movie ticket</div>
+      </div>
+      <div class='fact'>
+        <div class='value'>$2.76</div>
+        <div class='label'>Gallon of milk</div>
+      </div>
+      <div class='fact'>
+        <div class='value'>$5.15</div>
+        <div class='label'>Federal minimum wage</div>
+      </div>
+      <div class='fact'>
+        <div class='value'>$399</div>
+        <div class='label'>A first-gen iPod: 5 GB, click wheel,
+        FireWire only</div>
+      </div>
+    </div>
+    <div class='not-yet'>
+      <h3>Things that did not exist yet</h3>
+      <ul>
+        <li>YouTube (2005)</li>
+        <li>Facebook (2004)</li>
+        <li>The iPhone (2007)</li>
+        <li>Gmail (2004)</li>
+        <li>Instagram (2010)</li>
+        <li>Netflix streaming (2007)</li>
+        <li>Wikipedia was 1 year old</li>
+        <li>Google Maps (2005)</li>
+      </ul>
+    </div>
+    <div class='wayback'>
+      <h3>But the web did exist. Sort of.</h3>
+      <p class='wayback-intro'>
+        Courtesy of the Internet Archive's Wayback Machine: click a site
+        to see it exactly as it looked around July 3, 2002.
+      </p>
+      <div class='wayback-tabs'>
+        <button class='wayback-tab' data-snap='wayback/google.html'>
+          Google
+        </button>
+        <button class='wayback-tab' data-snap='wayback/yahoo.html'>
+          Yahoo!
+        </button>
+        <button class='wayback-tab' data-snap='wayback/wikipedia.html'>
+          Wikipedia
+        </button>
+        <button class='wayback-tab' data-snap='wayback/amazon.html'>
+          Amazon
+        </button>
+        <button class='wayback-tab' data-snap='wayback/ebay.html'>
+          eBay
+        </button>
+        <button class='wayback-tab' data-snap='wayback/apple.html'>
+          Apple
+        </button>
+        <button class='wayback-tab' data-snap='wayback/cnn.html'>
+          CNN
+        </button>
+        <button class='wayback-tab'
+          data-snap='wayback/cartoonnetwork.html'>
+          Cartoon Network
+        </button>
+      </div>
+      <div class='wayback-frame'>
+        <div class='wayback-placeholder' id='wayback-placeholder'>
+          Pick a website above to fire up the 2002 internet.
+          (Dial-up noises not included.)
+        </div>
+        <iframe id='wayback-iframe' title='Wayback Machine snapshot'
+          loading='lazy'></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <canvas id='fireworks'></canvas>
+    <img id='head-ball' src='images/smarana/head-ball.jpg'
+      alt='Smarana&apos;s head, bouncing around like a beach ball'>
+    <div class='finale-content'>
+      <div class='kicker'>Which Brings Us to Today</div>
+      <h2 class='finale-title'>Happy Birthday,<br>Smarana!</h2>
+      <div class='candles'>
+        <div class='number-candle'><span class='flame'></span>2</div>
+        <div class='number-candle'><span class='flame'></span>4</div>
+      </div>
+      <p class='finale-sub'>
+        Twenty-four trips around the Sun since that Wednesday in 2002.
+        Pluto, meanwhile, is still less than a tenth of the way through
+        its first.
+      </p>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // ---------- Starfield ----------
+  (function () {
+    var canvas = document.getElementById('stars');
+    var ctx = canvas.getContext('2d');
+    var stars = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      stars = [];
+      var count = Math.floor((canvas.width * canvas.height) / 6000);
+      for (var i = 0; i < count; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.3 + 0.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.4 + Math.random() * 1.2,
+        });
+      }
+    }
+
+    function draw(t) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i];
+        var a = 0.35 + 0.5 * Math.abs(Math.sin(s.phase + t * 0.0004 * s.speed));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(245, 239, 224, ' + a.toFixed(2) + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    requestAnimationFrame(draw);
+  })();
+
+  // ---------- Solar system for July 3, 2002 ----------
+  (function () {
+    // JPL approximate Keplerian elements (valid 1800 AD - 2050 AD).
+    // [a (AU), e, L (deg), Ldot (deg/cy), peri (deg), periDot (deg/cy)]
+    var ELEMENTS = {
+      Mercury: [0.38709927, 0.20563593, 252.25032350, 149472.67411175,
+        77.45779628, 0.16047689],
+      Venus: [0.72333566, 0.00677672, 181.97909950, 58517.81538729,
+        131.60246718, 0.00268329],
+      Earth: [1.00000261, 0.01671123, 100.46457166, 35999.37244981,
+        102.93768193, 0.32327364],
+      Mars: [1.52371034, 0.09339410, -4.55343205, 19140.30268499,
+        -23.94362959, 0.44441088],
+      Jupiter: [5.20288700, 0.04838624, 34.39644051, 3034.74612775,
+        14.72847983, 0.21252668],
+      Saturn: [9.53667594, 0.05386179, 49.95424423, 1222.49362201,
+        92.59887831, -0.41897216],
+      Uranus: [19.18916464, 0.04725744, 313.23810451, 428.48202785,
+        170.95427630, 0.40805281],
+      Neptune: [30.06992276, 0.00859048, -55.12002969, 218.45945325,
+        44.96476227, -0.32241464],
+      Pluto: [39.48211675, 0.24882730, 238.92903833, 145.20780515,
+        224.06891629, -0.04062942],
+    };
+
+    var STYLE = {
+      Mercury: { color: '#b5a58f', size: 4 },
+      Venus: { color: '#e6c98a', size: 6 },
+      Earth: { color: '#7ec8e3', size: 6.5 },
+      Mars: { color: '#e86a5e', size: 5 },
+      Jupiter: { color: '#d9a066', size: 13 },
+      Saturn: { color: '#e8d5a0', size: 11 },
+      Uranus: { color: '#9adcdc', size: 8 },
+      Neptune: { color: '#6a8fe8', size: 8 },
+      Pluto: { color: '#c9b8d8', size: 3.5 },
+    };
+
+    var DEG = Math.PI / 180;
+
+    // Julian centuries from J2000.0 for 2002-07-03 12:00 UT.
+    var JD = 2451545.0 + 914;
+    var T = (JD - 2451545.0) / 36525.0;
+
+    function heliocentricLongitude(el) {
+      var e = el[1];
+      var L = el[2] + el[3] * T;
+      var peri = el[4] + el[5] * T;
+      var M = ((L - peri) % 360) * DEG;
+      var E = M;
+      for (var i = 0; i < 10; i++) {
+        E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+      }
+      var nu = 2 * Math.atan2(
+        Math.sqrt(1 + e) * Math.sin(E / 2),
+        Math.sqrt(1 - e) * Math.cos(E / 2)
+      );
+      var lon = nu / DEG + peri;
+      return ((lon % 360) + 360) % 360;
+    }
+
+    var canvas = document.getElementById('orrery');
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width;
+    var H = canvas.height;
+    var cx = W / 2;
+    var cy = H / 2;
+    var maxR = Math.min(W, H) / 2 - 60;
+
+    // Log-compress orbital radii so Mercury and Pluto both fit.
+    var names = Object.keys(ELEMENTS);
+    var minA = Math.log(ELEMENTS.Mercury[0]);
+    var maxA = Math.log(ELEMENTS.Pluto[0]);
+    function orbitRadius(a) {
+      var f = (Math.log(a) - minA) / (maxA - minA);
+      return 70 + f * (maxR - 70);
+    }
+
+    // Sun
+    var grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 26);
+    grad.addColorStop(0, '#fff6d8');
+    grad.addColorStop(0.4, '#e8b34b');
+    grad.addColorStop(1, 'rgba(232, 179, 75, 0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+    ctx.fill();
+
+    var earthPos = null;
+
+    names.forEach(function (name) {
+      var el = ELEMENTS[name];
+      var r = orbitRadius(el[0]);
+      var lon = heliocentricLongitude(el);
+      // Ecliptic longitude 0 points right; increase counterclockwise.
+      var x = cx + r * Math.cos(lon * DEG);
+      var y = cy - r * Math.sin(lon * DEG);
+      var st = STYLE[name];
+
+      if (name === 'Earth') { earthPos = { x: x, y: y, size: st.size }; }
+
+      ctx.strokeStyle = 'rgba(122, 134, 180, 0.28)';
+      ctx.lineWidth = 1;
+      if (name === 'Pluto') { ctx.setLineDash([4, 6]); }
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.beginPath();
+      ctx.arc(x, y, st.size, 0, Math.PI * 2);
+      ctx.fillStyle = st.color;
+      ctx.shadowColor = st.color;
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      if (name === 'Saturn') {
+        ctx.strokeStyle = 'rgba(232, 213, 160, 0.7)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(x, y, st.size + 8, (st.size + 8) * 0.35,
+          -0.4, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(245, 239, 224, 0.85)';
+      ctx.font = '13px Courier New, monospace';
+      ctx.textAlign = 'center';
+      var label = name === 'Pluto' ? 'Pluto (still a planet!)' : name;
+      ctx.fillText(label, x, y - st.size - 10);
+    });
+
+    // Arrow pointing at Earth, labeled 'Smarana'.
+    (function () {
+      // Outward radial direction from the Sun, so the arrow
+      // approaches Earth from outside its orbit.
+      var dx = earthPos.x - cx;
+      var dy = earthPos.y - cy;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      dx /= len;
+      dy /= len;
+
+      var tipX = earthPos.x + dx * (earthPos.size + 8);
+      var tipY = earthPos.y + dy * (earthPos.size + 8);
+      var tailX = earthPos.x + dx * (earthPos.size + 62);
+      var tailY = earthPos.y + dy * (earthPos.size + 62);
+
+      ctx.strokeStyle = '#e8b34b';
+      ctx.fillStyle = '#e8b34b';
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = '#e8b34b';
+      ctx.shadowBlur = 8;
+
+      ctx.beginPath();
+      ctx.moveTo(tailX, tailY);
+      ctx.lineTo(tipX, tipY);
+      ctx.stroke();
+
+      var head = 10;
+      var angle = Math.atan2(tipY - tailY, tipX - tailX);
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      ctx.lineTo(
+        tipX - head * Math.cos(angle - 0.45),
+        tipY - head * Math.sin(angle - 0.45)
+      );
+      ctx.lineTo(
+        tipX - head * Math.cos(angle + 0.45),
+        tipY - head * Math.sin(angle + 0.45)
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      ctx.font = 'italic 20px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Smarana', tailX + dx * 16, tailY + dy * 16 + 7);
+    })();
+  })();
+
+  // ---------- Song chart YouTube player ----------
+  (function () {
+    var wrap = document.getElementById('player-wrap');
+    var inner = document.getElementById('player-inner');
+    var rows = document.querySelectorAll('.chart-row[data-video]');
+
+    rows.forEach(function (row) {
+      row.addEventListener('click', function () {
+        var id = row.getAttribute('data-video');
+        if (row.classList.contains('playing')) {
+          inner.innerHTML = '';
+          wrap.classList.remove('active');
+          row.classList.remove('playing');
+          return;
+        }
+        rows.forEach(function (r) { r.classList.remove('playing'); });
+        row.classList.add('playing');
+        inner.innerHTML = '<iframe src="https://www.youtube.com/embed/' +
+          id + '?autoplay=1" allow="autoplay; encrypted-media" ' +
+          'allowfullscreen title="Music video"></iframe>';
+        wrap.classList.add('active');
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+  })();
+
+  // ---------- Wayback Machine browser ----------
+  (function () {
+    var iframe = document.getElementById('wayback-iframe');
+    var placeholder = document.getElementById('wayback-placeholder');
+    var tabs = document.querySelectorAll('.wayback-tab');
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+        placeholder.style.display = '';
+        placeholder.textContent = 'Dialing up July 3, 2002…';
+        iframe.src = tab.getAttribute('data-snap');
+        iframe.addEventListener('load', function hide() {
+          placeholder.style.display = 'none';
+          iframe.removeEventListener('load', hide);
+        });
+      });
+    });
+  })();
+
+  // ---------- Procedural fireworks ----------
+  (function () {
+    var canvas = document.getElementById('fireworks');
+    var ctx = canvas.getContext('2d');
+    var footer = canvas.parentElement;
+    var rockets = [];
+    var sparks = [];
+    var running = false;
+    var lastLaunch = 0;
+    var PALETTE = [
+      '#e8b34b', '#e86a5e', '#7ec8e3', '#f5efe0',
+      '#c9b8d8', '#8de89a', '#ff9ecb',
+    ];
+
+    function resize() {
+      canvas.width = footer.clientWidth;
+      canvas.height = footer.clientHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function launch() {
+      rockets.push({
+        x: canvas.width * (0.1 + Math.random() * 0.8),
+        y: canvas.height,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: -(canvas.height * 0.011 + Math.random() * 3),
+        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+        fuse: 55 + Math.random() * 25,
+        age: 0,
+      });
+    }
+
+    function explode(r) {
+      var count = 40 + Math.floor(Math.random() * 40);
+      var twoTone = Math.random() < 0.35
+        ? PALETTE[Math.floor(Math.random() * PALETTE.length)]
+        : null;
+      for (var i = 0; i < count; i++) {
+        var angle = (Math.PI * 2 * i) / count + Math.random() * 0.25;
+        var speed = 1.5 + Math.random() * 3.5;
+        sparks.push({
+          x: r.x,
+          y: r.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          color: twoTone && i % 2 ? twoTone : r.color,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.014,
+        });
+      }
+    }
+
+    function step(t) {
+      if (!running) { return; }
+      // Fade trails instead of clearing for a nice streaky look.
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.18)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.globalCompositeOperation = 'lighter';
+
+      if (t - lastLaunch > 500 + Math.random() * 900) {
+        launch();
+        if (Math.random() < 0.3) { launch(); }
+        lastLaunch = t;
+      }
+
+      for (var i = rockets.length - 1; i >= 0; i--) {
+        var r = rockets[i];
+        r.x += r.vx;
+        r.y += r.vy;
+        r.vy += 0.045;
+        r.age++;
+        ctx.beginPath();
+        ctx.arc(r.x, r.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+        if (r.age > r.fuse || r.vy > -1) {
+          explode(r);
+          rockets.splice(i, 1);
+        }
+      }
+
+      for (var j = sparks.length - 1; j >= 0; j--) {
+        var s = sparks[j];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vx *= 0.985;
+        s.vy = s.vy * 0.985 + 0.035;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparks.splice(j, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(s.life, 0);
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 1.6, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+
+      requestAnimationFrame(step);
+    }
+
+    // Only burn CPU on fireworks while the finale is on screen.
+    new IntersectionObserver(function (entries) {
+      var visible = entries[0].isIntersecting;
+      if (visible && !running) {
+        running = true;
+        lastLaunch = 0;
+        requestAnimationFrame(step);
+      } else if (!visible) {
+        running = false;
+        rockets = [];
+        sparks = [];
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }, { threshold: 0.15 }).observe(footer);
+  })();
+
+  // ---------- Bouncing head beach ball ----------
+  (function () {
+    var ball = document.getElementById('head-ball');
+    var footer = ball.parentElement;
+    var running = false;
+
+    var x = 80;
+    var y = 80;
+    var vx = 3.2;
+    var vy = 1.4;
+    var angle = 0;
+    var radius = 60;
+
+    var GRAVITY = 0.06;
+    var DRAG = 0.999;
+    var BOUNCE = 0.92;
+    var WHACK_RANGE = 30;
+
+    var mouse = { x: -9999, y: -9999, vx: 0, vy: 0, t: 0 };
+
+    function measure() {
+      radius = ball.offsetWidth / 2;
+    }
+
+    function trackPointer(px, py) {
+      var rect = footer.getBoundingClientRect();
+      var nx = px - rect.left;
+      var ny = py - rect.top;
+      var now = performance.now();
+      var dt = Math.max(now - mouse.t, 8);
+      // Pointer velocity in px/frame, smoothed and capped.
+      mouse.vx = Math.max(-40, Math.min(40, (nx - mouse.x) / dt * 16));
+      mouse.vy = Math.max(-40, Math.min(40, (ny - mouse.y) / dt * 16));
+      mouse.x = nx;
+      mouse.y = ny;
+      mouse.t = now;
+    }
+
+    footer.addEventListener('mousemove', function (e) {
+      trackPointer(e.clientX, e.clientY);
+    });
+    footer.addEventListener('mouseleave', function () {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+    footer.addEventListener('touchmove', function (e) {
+      trackPointer(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+    footer.addEventListener('touchend', function () {
+      mouse.x = -9999;
+      mouse.y = -9999;
+    });
+
+    function step() {
+      if (!running) { return; }
+
+      var W = footer.clientWidth;
+      var H = footer.clientHeight;
+
+      vy += GRAVITY;
+      vx *= DRAG;
+      vy *= DRAG;
+
+      // Whack: if the cursor overlaps the ball, knock it away.
+      var dx = x - mouse.x;
+      var dy = y - mouse.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < radius + WHACK_RANGE && dist > 0.01) {
+        var nx = dx / dist;
+        var ny = dy / dist;
+        var speed = Math.sqrt(
+          mouse.vx * mouse.vx + mouse.vy * mouse.vy);
+        var punch = Math.max(speed * 0.85, 6);
+        vx = nx * punch + mouse.vx * 0.35;
+        vy = ny * punch + mouse.vy * 0.35;
+        // Push the ball out of the cursor so it can't re-trigger.
+        x = mouse.x + nx * (radius + WHACK_RANGE + 1);
+        y = mouse.y + ny * (radius + WHACK_RANGE + 1);
+      }
+
+      x += vx;
+      y += vy;
+
+      if (x < radius) {
+        x = radius;
+        vx = Math.abs(vx) * BOUNCE;
+      } else if (x > W - radius) {
+        x = W - radius;
+        vx = -Math.abs(vx) * BOUNCE;
+      }
+      if (y < radius) {
+        y = radius;
+        vy = Math.abs(vy) * BOUNCE;
+      } else if (y > H - radius) {
+        y = H - radius;
+        vy = -Math.abs(vy) * BOUNCE;
+        // Keep a lazy beach-ball float going even as it settles.
+        if (Math.abs(vy) < 2.4) { vy = -(2.4 + Math.random() * 2); }
+      }
+
+      // Roll in the direction of travel.
+      angle += vx * 0.55;
+
+      ball.style.transform =
+        'translate(' + (x - radius) + 'px, ' + (y - radius) + 'px) ' +
+        'rotate(' + angle.toFixed(1) + 'deg)';
+
+      requestAnimationFrame(step);
+    }
+
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting && !running) {
+        running = true;
+        measure();
+        requestAnimationFrame(step);
+      } else if (!entries[0].isIntersecting) {
+        running = false;
+      }
+    }, { threshold: 0.1 }).observe(footer);
+
+    window.addEventListener('resize', measure);
+  })();
+</script>
+</body>
+</html>
